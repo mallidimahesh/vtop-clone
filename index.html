@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIT Vellore - VTOP</title>
+  <!-- Same library versions the real VTOP page uses -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+  <!-- ===== HEADER ===== -->
+  <nav class="navbar navbar-expand-lg bg-light headerBackgroundColor py-1 fixed-top shadow" id="vtopOpenPageHeader">
+    <div class="container-fluid justify-content-start">
+      <a class="navbar-brand" href="javascript:void(0);">
+        <img src="images/vit-logo.png" class="img-responsive VITEmblem" alt="" />
+      </a>
+      <a class="navbar-brand VITLogoStyle text-light" href="javascript:void(0);"><span class="h1 fw-bold">VIT</span> </a>
+      <span class="navbar-text text-light">(Vellore Campus)</span>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row WhiteBackground pb-5">
+      <div class="col-12">
+        <div class="card card-body border-0">
+
+          <!-- ===== TITLE ===== -->
+          <div class="d-flex flex-column justify-content-center">
+            <strong class="h2 align-self-center primaryTextColor1 fw-bold text-center"><b>VTOP</b> translates to "<b>V</b>IT on <b>TOP</b>"</strong>
+            <div class="h6 d-none d-sm-block w-75 mt-2 align-self-center text-dark fw-bold text-center">A digital initiative by the institute facilitating Faculty, Staff, Students, Parents and Alumni to access and process Academics, Research, Supporting services at one common platform. </div>
+            <div class="h6 d-block d-sm-none w-100 px-1 mt-2 align-self-center text-dark text-center">A digital initiative by the institute facilitating Faculty, Staff, Students, Parents and Alumni to access and process Academics, Research, Supporting services at one common platform. </div>
+          </div>
+
+          <!-- ===== PORTAL CARDS ===== -->
+          <div class="row row-cols-2 row-cols-sm-4 py-3 g-2 g-sm-5">
+
+            <div class="col">
+              <div class="card card-body cardStudent shadow">
+                <div class="text-center">
+                  <a href="login.html" class="text-decoration-none">
+                    <div class="d-flex justify-content-start align-items-stretch">
+                      <div class="w-50">
+                        <img src="images/student.png" class="img-responsive center imgSize" alt="Student" />
+                      </div>
+                      <div class="flex-grow-1">
+                        <div class="fw-bold text-primary d-block d-lg-none h6">Student</div>
+                        <div class="fw-bold text-primary d-none d-lg-block h5">Student</div>
+                        <button type="button" class="btn btn-primary fw-bold"><i class="fa fa-sign-in fa-3"></i></button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card card-body cardEmployee shadow">
+                <div class="text-center">
+                  <a href="javascript:void(0);" class="text-decoration-none" onclick="selectPortal('employee')">
+                    <div class="d-flex justify-content-start align-items-stretch">
+                      <div class="w-50">
+                        <img src="images/employee.png" class="img-responsive center imgSize" alt="Employee" />
+                      </div>
+                      <div class="flex-grow-1">
+                        <div class="fw-bold employeeTextColor d-block d-lg-none h6">Employee</div>
+                        <div class="fw-bold employeeTextColor d-none d-lg-block h5">Employee</div>
+                        <button type="button" class="btn btn-outline employeeBtnColor fw-bold"><i class="fa fa-sign-in fa-3" aria-hidden="true"></i></button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card card-body cardParent shadow">
+                <div class="text-center">
+                  <a href="javascript:void(0);" class="text-decoration-none" onclick="selectPortal('parent')">
+                    <div class="d-flex justify-content-start align-items-stretch">
+                      <div class="w-50">
+                        <img src="images/parent.png" class="img-responsive center imgSize" alt="Parent" />
+                      </div>
+                      <div class="flex-grow-1">
+                        <div class="fw-bold greenText d-block d-lg-none h6">Parent</div>
+                        <div class="fw-bold greenText d-none d-lg-block h5">Parent</div>
+                        <button type="button" class="btn btn-success fw-bold"><i class="fa fa-sign-in fa-3" aria-hidden="true"></i></button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card card-body cardAlumni shadow">
+                <div class="text-center">
+                  <a href="javascript:void(0);" class="text-decoration-none" onclick="selectPortal('alumni')">
+                    <div class="d-flex justify-content-start align-items-stretch">
+                      <div class="w-50">
+                        <img src="images/alumni.png" class="img-responsive center imgSize" alt="Alumni" />
+                      </div>
+                      <div class="flex-grow-1">
+                        <div class="fw-bold text-info d-block d-lg-none h6">Alumni</div>
+                        <div class="fw-bold text-info d-none d-lg-block h5">Alumni</div>
+                        <button type="button" class="btn btn-info fw-bold"><i class="fa fa-sign-in fa-3" aria-hidden="true"></i></button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="row">
+
+            <!-- ===== SPOTLIGHT ===== -->
+            <div class="col-12 col-md-6 order-1 order-md-2 mt-sm-1 mb-3">
+              <div class="card border-0 shadow-lg">
+                <div class="card-header d-flex justify-content-between spotlightHeader">
+                  <span class="fw-bold hightlight1 h6"> Spotlight</span>
+                  <button class="btn btn-link p-0 m-0 text-decoration-none small hightlight1" data-bs-toggle="offcanvas" data-bs-target="#spotlightCanvas" aria-controls="spotlightCanvas">More ...</button>
+                </div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush text-start small spotlight-background" id="spotlightList"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== APP DOWNLOADS ===== -->
+            <div class="col-12 order-1 order-md-2 mt-sm-1 mb-3 col-md-6">
+              <div class="row row-cols-2 row-cols-sm-4 py-3 justify-content-center">
+                <div class="col text-center">
+                  <div class="fw-bold text-primary h6">Parent App</div>
+                  <a href="javascript:void(0);"><img class="py-0" src="images/google-play-badge.png" height="60" width="180" alt="Get it on Google Play" /> </a>
+                  <a href="javascript:void(0);"><img src="images/AppStore.svg" height="60" alt="Download on the App Store" /> </a>
+                </div>
+                <div class="col text-center">
+                  <div class="fw-bold text-primary h6">Student App</div>
+                  <a class="py-0" href="javascript:void(0);"><img src="images/google-play-badge.png" height="60" width="180" alt="Get it on Google Play" /> </a>
+                  <a class="py-0" href="javascript:void(0);"><img src="images/AppStore.svg" height="60" alt="Download on the App Store" /> </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== "MORE ..." SIDE PANEL ===== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="spotlightCanvas" aria-labelledby="spotlightCanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title fw-bold primaryColor1" id="spotlightCanvasLabel">SPOTLIGHT</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body spotlightTextSize">
+      <ul class="list-group list-group-flush text-start spotlight-background" id="spotlightCanvasList"></ul>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="fixed-bottom text-center text-light py-0 footercolor">
+    <span class="small">Copyright &copy; <span class="trim d-none d-sm-inline-block">2026</span> Software Development Cell, VIT, Vellore-632 014.</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

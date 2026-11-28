@@ -1,0 +1,965 @@
+/* ===========================================================
+   VTOP Clone - student dashboard
+   Sizes measured from the real VTOP dashboard (CSS px, 1534 wide)
+   =========================================================== */
+
+:root {
+    --maroon: #800000;
+    --hdr: 101.6px;          /* header height, updated by dashboard.js */
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;        /* the content area scrolls, not the page */
+}
+
+/* ---------------- Blue top bar ---------------- */
+.dashNav {
+    min-height: 51.2px;
+}
+
+.dashNav .container-fluid {
+    flex-wrap: nowrap;
+}
+
+.dashNav .navbar-brand {
+    padding: 0;
+}
+
+.dashNav .navbar-text {
+    font-size: 13.3px;
+}
+
+.dashNav .VITEmblem {
+    width: 40px;
+    height: 40px;
+}
+
+.navIcon {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 20px;          /* real icons: house-door 16x17.6, printer 20.8x17.6, star-half 20x19.2 */
+    line-height: 1;
+    text-decoration: none;
+}
+
+.navIcon:hover { color: #dbeeff; }
+
+.navIcon.home  { margin-left: 25px; }
+.navIcon.print { margin-left: 32px; }
+.navIcon.fav   { margin-left: 26.8px; }
+
+.quickLinksBtn {
+    margin-left: 13.2px;
+    color: #ffffff;
+    background-color: transparent;
+    border: 1px solid #0d6efd;
+}
+
+.quickLinksBtn:hover,
+.quickLinksBtn:focus,
+.quickLinksBtn.show {
+    color: #ffffff;
+    background-color: rgba(13, 110, 253, .15);
+    box-shadow: none;
+}
+
+.etiquetteBtn {
+    position: absolute;
+    left: 42.57%;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 7px 3.9px 7px 10.7px;   /* icon centre at 672.8 like the real one */
+    line-height: 21px;
+    color: #ffffff;
+    background-color: transparent;
+    border: 1px solid #0dcaf0;
+    border-radius: 4px;
+}
+
+.etiquetteBtn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.etiquetteBtn .bi {
+    font-size: 17px;
+    line-height: 1;
+    vertical-align: -2px;
+}
+
+.userMenu {
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    margin-right: 6px;
+}
+
+.userMenu:hover { color: #ffffff; }
+
+.userPhoto {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: fill;           /* VTOP squeezes the whole photo into the circle */
+    margin-right: 8px;
+}
+
+.userLabel {
+    font-weight: bold;
+    font-size: 12.6px;
+}
+
+/* ---------------- White menu bar ---------------- */
+.dashMenu {
+    display: flex;
+    align-items: center;
+    height: 50.4px;
+    background: #ffffff;
+    border-bottom: 1px solid #deb887;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, .08);
+}
+
+/* While a mega menu is open the tan line goes and the bar fades to grey */
+.dashMenu.menuOpen {
+    background: linear-gradient(to bottom, #ffffff 0%, #ffffff 35%, #f4f4f4 100%);
+    border-bottom-color: transparent;
+    box-shadow: none;
+}
+
+.menuToggle {
+    font-size: 18px;
+    line-height: 1;
+    padding: 0;
+    margin: 0 21.4px 0 14.4px;
+    color: #212529;
+    border: 0;
+}
+
+.menuToggle:focus { box-shadow: none; }
+
+.menuItem {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 17.8px;
+    color: rgb(23, 108, 184);
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.menuItem:hover { color: #0a4f8f; }
+
+.menuItem .bi,
+.menuItem .fa {
+    font-size: 14px;
+    margin-right: 4px;
+}
+
+.menuItem .menuChevron {
+    color: #0d6efd;
+    font-size: 13px;
+    margin-right: 3px;
+}
+
+/* ---------------- Scrolling content area ---------------- */
+.dashContent {
+    height: calc(100vh - var(--hdr));
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.homeView {
+    padding: 12px 28px 28px;
+}
+
+.dashContent.onPage {
+    background: #ecf0f1;
+}
+
+/* Thin page scrollbar like Chrome on Windows 11 */
+.dashContent::-webkit-scrollbar { width: 8.4px; }
+.dashContent::-webkit-scrollbar-track { background: transparent; }
+.dashContent::-webkit-scrollbar-thumb { background: #8b8b8b; border-radius: 4px; }
+
+.strayMark {           /* the real page shows a stray backtick here */
+    line-height: 21px;
+    margin-bottom: 15.8px;
+    margin-left: -12px;
+}
+
+.g-dash {
+    --bs-gutter-x: 21px;
+    --bs-gutter-y: 0;
+}
+
+.dashTitle {
+    color: var(--maroon);
+    font-weight: bold;
+    font-size: 17.5px;
+}
+
+/* Card colour styles */
+.dashCard {
+    border-radius: 3px;
+}
+
+.cardOrange {
+    background-color: #fffbf2;
+    border: 0;
+    border-top: 3px solid #f7d5a4;
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+}
+
+.cardBlueLight {
+    border: 1px solid #dcdcdc;
+    border-top: 3px solid #9bc4e5;
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+}
+
+/* ---------------- Action plan ---------------- */
+.actionPlan {
+    padding: 13.7px 14.4px;
+    margin-bottom: 15px;
+}
+
+.viewBtn {
+    width: 236px;
+    margin-left: 12.8px;
+    font-weight: bold;
+    color: #212529;
+    background-color: #ffe07a;
+    border-color: #ffe07a;
+}
+
+.viewBtn:hover {
+    background-color: #ffd54f;
+    border-color: #ffd54f;
+}
+
+/* ---------------- Course registration card ---------------- */
+.courseCard {
+    margin-bottom: 16px;
+}
+
+.courseHead {
+    padding: 8.4px 15px 7.2px;
+}
+
+.courseTitle {
+    color: var(--maroon);
+    font-weight: bold;
+    font-size: 14.25px;
+}
+
+.semBox {
+    background-color: #fcf2e0;
+    color: #e53935;
+    font-weight: bold;
+    text-align: center;
+    line-height: 20.8px;
+}
+
+.courseScroll {
+    height: 299px;
+    margin: 0 1.4px 1.4px 2.2px;
+    overflow: scroll;
+}
+
+.courseTable {
+    font-size: 12.25px;
+    table-layout: fixed;
+    width: 101%;
+    margin-top: 13.6px;
+    margin-bottom: 43px !important;   /* real table scrolls a little past the last row */
+}
+
+.courseTable th,
+.courseTable td {
+    padding: 3.5px;
+    white-space: nowrap;
+    color: #212529;
+}
+
+.courseTable th          { font-weight: bold; }
+.courseTable .cNo        { padding-left: 6.7px; padding-right: 0; text-align: center; }
+.courseTable td.cCode    { font-weight: bold; }
+.courseTable .cType      { text-align: center; }
+.courseTable td.cType    { font-weight: bold; font-style: italic; color: #0d6efd; }
+.courseTable th.hPct     { padding-left: 1px; overflow: visible; }
+.courseTable td.cPct     { padding-left: 20.8px; font-weight: bold; }
+.courseTable td.cStatus  { font-weight: bold; }
+
+.courseTable .stBad  { color: #dc3545; }
+.courseTable .stGood { color: #0d6efd; }
+
+/* ---------------- Clubs & chapters ---------------- */
+.clubsCard {
+    padding: 14px 14.4px 28px;
+}
+
+.clubsCard .dashTitle {
+    margin-bottom: 7px;
+}
+
+.evHeading {
+    color: #cc9616;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.evHeading:first-child {
+    margin-top: 26.9px;
+}
+
+.evHeading:not(:first-child) {
+    margin-top: 15px;
+}
+
+.evRow {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px 0 2.8px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.evDay {
+    width: 74.4px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.evNum {
+    color: #b71c1c;
+    font-weight: bold;
+    font-size: 17.5px;
+    line-height: 21px;
+    margin-bottom: 5.9px;
+}
+
+.evMon {
+    color: #1e3a8a;
+    font-weight: bold;
+    font-size: 12.25px;
+    line-height: 18.4px;
+}
+
+.evBody {
+    padding-left: 14.4px;
+    font-size: 12.25px;
+    line-height: 18.4px;
+}
+
+.evBody.none {
+    align-self: center;
+}
+
+.evBody.has {
+    padding-top: 12.5px;
+    padding-bottom: 10.4px;
+}
+
+.evNone {
+    color: #6c757d;
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.evTitle { color: #212529; }
+.evCat   { font-weight: normal; }
+.evDate  { color: #555555; font-weight: bold; font-style: italic; padding-left: 13.6px; }
+.evClub  { color: #212529; font-weight: bold; font-size: 11px; padding-left: 13.6px; margin-top: 2px; }
+
+/* ---------------- Spotlight ---------------- */
+.spotlightCol {
+    border-top: 3px solid #4aa3df;
+}
+
+.spotTitle {
+    margin: 2.5px 0 1.5px;
+}
+
+.spotBar {
+    background-color: #f3f3f3;
+    border-bottom: 1px solid #dee2e6;
+    padding: 7.2px 14.4px 5.6px;
+}
+
+.spotBtn {
+    font-weight: bold;
+    color: #000000;
+}
+
+.spotBtn .badge {
+    font-size: 8.5px;
+    vertical-align: 1px;
+}
+
+.spotList {
+    margin: 16px 13.6px 16.8px 14.4px;
+}
+
+.spotList .list-group-item {
+    padding: 3.5px 14px;
+    font-size: 13.3px;      /* real page: 0.95rem text on 14px lines */
+    line-height: 21px;
+}
+
+.spotList .hightlight1 {
+    flex-shrink: 0;
+}
+
+.spotLink {
+    color: #212529;
+    text-decoration: none;
+}
+
+.spotLink:hover {
+    color: #0d6efd;
+}
+
+/* ---------------- Right column cards ---------------- */
+.rightCard {
+    border: 0;
+    border-top: 3px solid #4aa3df;
+    border-radius: 0;
+    margin-bottom: 14px;
+}
+
+.rightCard .card-header {
+    border-bottom: 0;
+}
+
+.rightTitle {
+    color: var(--maroon);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.rightCard .card-body {
+    padding: 14px 14px 14px 14.4px;
+}
+
+.rightCard:nth-child(2) .card-body {
+    padding-bottom: 28px;
+}
+
+/* CGPA table */
+.cgpaTable {
+    border-collapse: collapse;
+}
+
+.cgpaTable td {
+    padding: 3.5px 0;
+    border-bottom: 1px solid #dee2e6;
+    line-height: 21px;
+}
+
+.cgLabel {
+    color: #0d6efd;
+    font-weight: bold;
+}
+
+.cgValue {
+    width: 110.4px;
+    text-align: center;
+    color: var(--maroon);
+    font-weight: bold;
+}
+
+.tone1 { background-color: #e1eefc; }
+.tone2 { background-color: #c9defa; }
+.tone3 { background-color: #72a9f0; }
+.tone4 { background-color: #fbe6ea; }
+
+.placeRow {
+    font-weight: bold;
+    line-height: 21px;
+}
+
+.placeLabel {
+    width: 214.4px;
+    padding: 3.5px 3.5px 3.5px 3.6px;
+    background-color: #0dcaf0;
+    color: #000000;
+}
+
+.placeValue {
+    flex: 1;
+    padding: 3.5px 4px;
+    background-color: #8fc5a5;
+    color: #0d6efd;
+}
+
+/* Small tables (assignments + feedback) */
+.smallTable th,
+.smallTable td {
+    padding: 3.5px;
+    font-size: 14px;
+    line-height: 21px;
+    vertical-align: top;
+}
+
+.smallTable td {
+    font-size: 13.3px;
+}
+
+.smallTable th {
+    font-weight: bold;
+    color: #212529;
+}
+
+.daTable, .fbTable { table-layout: fixed; }
+
+.daTable th:nth-child(1) { width: 50.2px; }
+.daTable th:nth-child(2) { width: 122.4px; }
+.daTable th:nth-child(3) { width: 56.8px; }
+.daTable th:nth-child(4) { width: 106.4px; }
+
+.fbTable th:nth-child(1) { width: 15.7px; }
+.fbTable th:nth-child(2) { width: 276px; }
+.fbTable th:nth-child(3) { width: 67.2px; }
+
+.fbNo     { font-weight: bold; }
+.fbText   { }
+.fbCat    { color: #0d6efd; font-weight: bold; font-style: italic; }
+.fbStatus { }
+
+/* ---------------- Menu bar: open (active) tab ---------------- */
+.menuItem.active {
+    background-color: #e7f0fa;
+    border: 2px solid #c3d9f1;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .15);
+    padding: 7.9px 13.2px 2.3px 5.2px;
+    margin: 0 1.9px 0 -10.4px;
+}
+
+.menuItem.active .menuChevron {
+    color: #dc3545;
+    margin-right: 7.8px;
+}
+
+/* ---------------- Mega-menu panel ---------------- */
+.megaPanel {
+    display: flex;
+    background: #ffffff;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .15);
+    border-top: 1px solid #f3f3f3;
+}
+
+.megaPanel[hidden] { display: none; }
+
+.megaLabel {
+    width: 256px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #e6e6e6;
+    padding-bottom: 6px;    /* real label sits ~3px above centre */
+    font-size: 17.5px;
+    font-weight: bold;
+    color: #212529;
+}
+
+.megaCols {
+    --cols: 4;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), calc(995.2px / var(--cols)));
+    align-items: start;
+    padding: 13.6px 0 28px 14.4px;
+}
+
+.megaHead {
+    padding: 13.5px 0 7.1px 13.6px;
+    margin-bottom: 7px;
+    border-bottom: 1px solid #dee2e6;
+    color: rgb(51, 122, 183);
+    font-weight: bold;
+    line-height: 21px;
+}
+
+.megaHead .fa {
+    color: #e57373;
+    margin-right: 7.2px;
+}
+
+/* "My Info" heading: pink rounded square with a white italic i */
+.megaHead .fa.megaInfoSq {
+    display: inline-block;
+    width: 13.5px;
+    height: 13.9px;
+    line-height: 13.9px;
+    vertical-align: 2px;
+    text-align: center;
+    font-size: 10px;
+    background: #ed9aa2;
+    color: #ffffff;
+    border-radius: 2px;
+    margin-right: 8.6px;
+}
+
+.megaItem {
+    display: block;
+    padding: 7.1px 0 7.1px 14.4px;
+    line-height: 21px;
+    color: #212529;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.megaItem:hover {
+    color: #0d6efd;
+}
+
+.megaArrow {
+    display: inline-block;
+    width: 15.2px;
+    height: 21px;           /* keep the fallback-font arrow from stretching the line */
+    line-height: 21px;
+    vertical-align: top;
+    font-size: 11px;
+    font-weight: normal;
+    color: #6c757d;
+}
+
+/* Academics cap: the FA glyph is wider than the others; real one spans ~16.8px incl. gap */
+.menuItem .fa-graduation-cap {
+    font-size: 13px;
+    margin-right: 0;
+}
+
+/* =================================================================
+   Sub-pages (menu pages). Measured from the real VTOP at 1534px wide.
+   ================================================================= */
+.pageView {
+    height: 100%;
+    display: flow-root;
+}
+
+.pageBox {
+    margin: 13.6px 22.4px 20px 24.8px;
+    padding: 42.4px 10.4px;
+    background: #ffffff;
+}
+
+.pageBox.narrow { margin-left: 45.6px; margin-right: 43.2px; }
+.pageBox.full,
+.pageBox.narrow { min-height: calc(100% - 33.6px); }
+.pageBox.bare   { background: transparent; }
+
+/* VTOP card */
+.vCard {
+    background: #ffffff;
+    border: 1px solid #dfdfdf;
+}
+
+.vHead {
+    background: #f7f7f7;
+    border-top: 2.4px solid #5cacda;
+    padding: 7px 14px;
+}
+
+.vCard.plain .vHead {
+    border-top: 0;
+    border-bottom: 1px solid #d8d8d8;
+}
+
+.vHead.withBtn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.vHead.tall { padding-top: 10.5px; padding-bottom: 10.5px; }
+
+.vTitle {
+    margin: 0;
+    font-weight: normal;
+    color: #212529;
+    line-height: 1.2;
+}
+
+h4.vTitle { font-size: 21px; }
+h3.vTitle { font-size: 24.5px; }
+
+.vBody {
+    padding: 14px;
+}
+
+.infoBtn {
+    padding: 5.25px 10.5px;
+    line-height: 21px;
+}
+
+/* Messages */
+.msgTimes {
+    text-align: center;
+    color: #ff0000;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 25.6px;
+}
+
+.msgPlain {
+    text-align: center;
+    color: #ff0000;
+}
+
+.redNote {
+    color: #ff0000;
+    line-height: 20.8px;
+    margin-top: 6.7px;
+}
+
+.vLabel {
+    display: block;
+    color: #212529;
+    margin-bottom: 8.7px;
+}
+
+.reqStar {
+    color: #ff0000;
+}
+
+/* Leave request */
+.leaveBtns {
+    display: flex;
+    gap: 13.2px;
+}
+
+.leaveBtns .btn {
+    color: #000000;
+}
+
+.leaveArea {
+    margin-top: 42.4px;
+    border-top: 1px solid #f4f4f4;
+    height: 34px;
+}
+
+/* Hostel vacating */
+.vacRow {
+    display: flex;
+    gap: 21px;
+    padding-left: 10.4px;
+    margin: 23.2px 0 21px;
+}
+
+.vacDate { width: 146.4px; }
+.vacType { width: 148px; }
+
+/* Mess complaint */
+.complaintNote {
+    margin: -4.4px 0 0 27.2px;
+}
+
+.complaintGrid {
+    display: grid;
+    grid-template-columns: 7.55% 50.39% 1.39% 33.11%;
+    margin-top: 92.7px;
+}
+
+.complaintGrid .cgLeft  { grid-column: 2; }
+.complaintGrid .cgRight { grid-column: 4; }
+
+.complaintGrid .vLabel { margin-bottom: 6.3px; }
+
+.cmpText {
+    height: 117.6px;
+    resize: vertical;
+}
+
+.cmpCount {
+    margin-top: 2.8px;
+    text-align: right;
+    font-size: 12.25px;
+    line-height: 18.4px;
+    color: #6c757d;
+}
+
+.cmpNow {
+    color: #0d6efd;
+    font-weight: bold;
+}
+
+.complaintGrid + .text-center {
+    margin: 42px 0 26.9px;
+}
+
+/* Hostel bonafide */
+.bonaRow {
+    display: grid;
+    grid-template-columns: 15.24% 0.95% 24.07% 1.5% 4.29% 1% 37.33% 1.17% max-content;
+    align-items: center;
+    margin-top: 41.8px;
+}
+
+.bonaLabel   { grid-column: 1; text-align: right; font-weight: bold; margin: 0; }
+.bonaSelect  { grid-column: 3; }
+.bonaLabel2  { grid-column: 5; font-weight: bold; margin: 0; }
+.bonaPurpose { grid-column: 7; }
+.bonaLeft    { grid-column: 9; text-align: center; font-size: 12.25px; line-height: 18.4px; color: #6c757d; }
+
+.bonaApply {
+    margin-top: 13.8px;
+}
+
+.bonaTable {
+    table-layout: fixed;
+    margin: 56px 0 14px;
+    border: 1px solid #dddddd;
+}
+
+.bonaTable th {
+    text-align: center;
+    font-weight: bold;
+    border: 1px solid #dddddd;
+    padding: 7px;
+}
+
+/* Counselling rank */
+.rankBody {
+    padding: 28px 14px;
+}
+
+.rankTable {
+    width: 50.48%;
+    margin: 0 auto;
+    table-layout: fixed;
+}
+
+.rankTable td {
+    padding: 7px;
+}
+
+/* Bootstrap draws a 2px dark line above a table section that isn't the
+   table's first child (ours follow a <colgroup>); the real pages have none. */
+.bonaTable > :not(:first-child),
+.rankTable > :not(:first-child) {
+    border-top: 0;
+}
+
+.bonaLabel,
+.bonaLabel2 {
+    white-space: nowrap;
+}
+
+/* Mess Change: "Click here to proceed mess change" link */
+.linkTimes {
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 18px;
+    line-height: 26.4px;
+}
+
+.linkTimes a {
+    color: #0d6efd;
+    text-decoration: underline;
+}
+
+.linkTimes .bi {
+    color: #212529;
+    font-size: 19px;
+    line-height: 0;          /* don't let the icon stretch the line */
+    vertical-align: -3px;
+}
+
+/* ---------- VTOP notification box (e.g. Provisional Allotment Letter) ---------- */
+.pageBox.notif {
+    margin: 0;
+    padding: 64.8px 0 20px;
+    background: transparent;
+}
+
+.vNotif {
+    width: 73.49%;
+    margin: 0 auto;
+    background: #ffffff;
+    border-top: 2.4px solid #00c0ef;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, .1);
+}
+
+.vNotifHead {
+    padding: 0.5px 14px 10.5px;
+    border-bottom: 0.8px solid #f4f4f4;
+}
+
+.vNotifTitle {
+    margin: 0;
+    font-size: 21px;
+    font-weight: normal;
+    line-height: 21px;
+    color: #444444;
+}
+
+.vNotifBody {
+    border-top: 2.4px solid #f39c12;
+    padding: 8.8px 10px 18.6px;
+    text-align: center;
+}
+
+.vNotifBody h3 {
+    margin: 0;
+    font-size: 24.5px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.vNotifInfo   { color: #0dcaf0; margin-bottom: 25px !important; }
+.vNotifDanger { color: #dc3545; }
+
+/* ---------------- User panel (click the ID in the header) ---------------- */
+.userDrop {
+    width: 298.4px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .2);
+}
+
+.dropdown-menu.userDrop[data-bs-popper] {
+    right: -5.5px;
+    margin-top: 2.4px;
+}
+
+.udTop {
+    height: 135.2px;
+    padding-top: 9.6px;
+    text-align: center;
+    background: linear-gradient(130deg, rgba(36, 85, 163, 1) 23%, rgba(52, 151, 219, 1) 52%, rgba(52, 142, 219, 1) 58%, rgba(52, 131, 219, 1) 65%, rgba(40, 116, 166, 1) 74%);
+    border-bottom: 1px solid rgba(0, 0, 0, .15);
+}
+
+.udPhoto {
+    width: 100.8px;
+    height: 100.8px;
+    border-radius: 50%;
+    object-fit: fill;
+    border: 2.4px solid #ffffff;
+}
+
+.udBottom {
+    padding: 9.4px 14.4px 10.2px;
+    background: linear-gradient(130deg, #2a62b0 0%, #3083cf 60%, #2c78bd 100%);
+}
+
+.udHistory {
+    display: block;
+    width: 100%;
+    color: #000000;
+}
+
+.udSignout {
+    display: block;
+    width: 100%;
+    margin-top: 7.1px;
+    padding-top: 4.5px;
+    padding-bottom: 4.5px;
+    color: #ffffff;
+}

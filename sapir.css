@@ -1,0 +1,45 @@
+/* =================================================================
+   VTOP Clone - SAP/IR pages (measured from the real VTOP, CSS px)
+   ================================================================= */
+
+/* frames */
+.pageBox.aWide, .pageBox.bareTop { padding: 0; background: transparent; }
+.pageBox.aWide   { margin: 13.6px 11.2px 20px 14.4px; }
+.pageBox.bareTop { margin: 13.6px 32px 20px 35.2px; }
+
+/* ---- SAP Dashboard (white-header box, slim header) ---- */
+.aHead.slim { padding: 0 15.2px 8px; }
+.sapBody { padding: 9.6px 10px 19.2px; }
+.sapTable { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.sapTable th {
+    border: 1px solid #dee2e6;
+    text-align: center;
+    font-weight: bold;
+    padding: 7px;
+    line-height: 21px;
+}
+.sapRule { margin-top: 13.6px; border-top: 1px solid #f4f4f4; }
+.sapApply { margin: 10.2px 0 0 10px; }
+
+/* ---- SAP Credit Transfer ---- */
+.ctWrap { margin: 17.2px 0 16.4px; }
+
+/* ---- Inbound / Outbound forms ---- */
+.irBody { padding: 14px 14px 41.6px; }
+.irNotes { margin: 0; padding-left: 28px; color: #ff0000; line-height: 21px; }
+.inNotes { margin-top: 49.9px; }
+.outNotes { margin-top: 56.6px; }
+.outNotes li + li { margin-top: 0.8px; }
+.irRow { --bs-gutter-x: 21.6px; --bs-gutter-y: 21px; }
+.inNotes + .irRow { margin-top: 14.8px; }   /* 35.8px gap minus the 21px row gutter */
+.outNotes + .irRow { margin-top: 14px; }
+.irRow3 { margin-top: -1.1px; }
+.irLabel { display: block; font-weight: bold; line-height: 21px; margin-bottom: 7.1px; }
+.irHint { color: #ff0000; line-height: 21px; margin-top: 0.7px; }
+.irRadios { margin-top: 77.1px; text-align: center; line-height: 21px; }
+.irRadios label + label { margin-left: 8.8px; }
+.irRadios input { margin: 0 3px 0 0; vertical-align: -1px; }
+.irSubmit { font-weight: bold; }
+.irSubmit .bi { margin-right: 2px; }
+.inBody .irSubmitWrap  { margin-top: 55.1px; }
+.outBody .irSubmitWrap { margin-top: 32px; }
