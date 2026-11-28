@@ -22,11 +22,13 @@
   if (window.ResizeObserver) new ResizeObserver(placeContent).observe(document.querySelector('.dashNav'));
 
   // ---- Header: student id + photo
-  $('userPhoto').src = D.student.photo;
-  $('userDropPhoto').src = D.student.photo;
-  $('userLabel').textContent = `${D.student.regNo} (${D.student.role})`;
-  $('mobPhoto').src = D.student.photo;
-  $('mobLabel').textContent = `${D.student.regNo} (${D.student.role})`;
+  const userText = `${D.student.regNo} (${D.student.role})`;
+  ['userPhoto', 'userDropPhoto', 'mobPhoto', 'mobTabPhoto', 'mobDropPhoto'].forEach(id => {
+    $(id).src = D.student.photo;
+  });
+  ['userLabel', 'mobLabel', 'mobTabLabel'].forEach(id => {
+    $(id).textContent = userText;
+  });
 
   // ---- Current semester courses
   $('semName').textContent = D.semester;

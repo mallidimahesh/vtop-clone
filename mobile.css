@@ -54,6 +54,7 @@ html.mobileOS body {
     }
     .mobRow .etiquetteBtn .bi { font-size: 17.5px; }
 
+    .mobDrop { display: none; }
     .mobUser { text-align: center; padding: 0 6.9px 10.4px; }
     .mobPhoto {
         display: block;
@@ -82,6 +83,38 @@ html.mobileOS body {
     .megaLabel { width: 160px; }
     .megaCols { grid-template-columns: repeat(var(--cols), 1fr); padding-right: 14px; }
     .megaPanel { max-height: calc(100vh - var(--hdr)); overflow-y: auto; }
+}
+
+/* ==== Tablets / mobile Chrome "Desktop site" (768px - 991.98px) ==== */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .mobUser { display: none; }
+    .mobDrop {
+        display: block;
+        padding: 4px 6.9px 11px;
+    }
+    .mobDropToggle {
+        display: inline-block;
+        color: #ffffff;
+        font-size: 12.25px;
+        line-height: 21px;
+    }
+    .mobDropToggle:hover,
+    .mobDropToggle:focus { color: #ffffff; }
+    .mobTabPhoto {
+        display: block;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: fill;
+        margin-bottom: 6px;
+    }
+    .mobTabLabel { font-weight: bold; }
+    .mobDropToggle::after { vertical-align: 0.2em; }
+    .dropdown-menu.mobUserDrop[data-bs-popper] {
+        left: 6.9px;
+        right: auto;
+        margin-top: 2.4px;
+    }
 }
 
 /* ======================= Phones (< 768px) ======================= */
