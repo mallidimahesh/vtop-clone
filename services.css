@@ -207,40 +207,66 @@
 .scNone { position: absolute; left: 0; right: 0; top: 596px; text-align: center; color: #ff0000; font-size: 15px; line-height: 22.5px; }
 
 /* ---- Profile ---- */
-.pageBox.profile { margin: 37.6px 10.4px 20px 14.4px; }
+.pageBox.profile { margin: 34px 20px 20px; }
 .prCard {
     position: relative;
-    padding-bottom: 37.7px;
+    padding-bottom: 42px;
     background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 1px 9px rgba(0, 0, 0, .4);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .32);
 }
-.prTop { position: relative; height: 246.4px; border-bottom: 1.6px solid #e2e2e2; }
+.prTop {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+    padding: 40px 24px 36px;
+    border-bottom: 1.6px solid #e2e2e2;
+    gap: 20px;
+}
+.prCol1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
 .prPhoto {
-    position: absolute;
-    left: 181.6px;
-    top: 41.6px;
-    width: 125.6px;
-    height: 142.4px;
-    border: 1px solid #3d6aa2;
-    border-radius: 8px;
+    width: 126px;
+    height: 142px;
+    border: 1px solid #b8c8dc;
+    border-radius: 7px;
     overflow: hidden;
 }
 .prPhoto img { width: 100%; height: 100%; object-fit: cover; }
-.prName { position: absolute; left: 0; width: 489.6px; top: 184.7px; text-align: center; line-height: 21px; }
-.prInfo { position: absolute; top: 83.1px; line-height: 21px; }
-.prInfo > div + div { margin-top: 12.6px; }
-.prCol2 { left: 509.6px; }
-.prCol3 { left: 1018.4px; }
+.prName { margin-top: 4px; line-height: 21px; font-size: 14px; color: #212529; }
+.prInfoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    row-gap: 20px;
+    padding-top: 42px;
+    line-height: 21px;
+    font-size: 14px;
+}
+.prField { min-width: 0; overflow-wrap: break-word; }
 .prLabel { color: #a94442; }
-.prValue { display: inline-block; }
-.prBars { margin: 28.8px 35.2px 0; }
+.prValue { display: inline; }
+.prSchool .prValue { display: inline-block; max-width: 100%; vertical-align: top; }
+@media (max-width: 1199.98px) {
+    .prEmail .prValue,
+    .prProg .prValue,
+    .prSchool .prValue { display: block; margin-top: 10px; }
+}
+@media (max-width: 767.98px) {
+    .prTop { grid-template-columns: 1fr; padding: 24px 16px; }
+    .prInfoGrid { grid-template-columns: 1fr; padding-top: 8px; }
+}
+.prBars { margin: 28px 34px 0; }
 .prItem + .prItem { margin-top: 21.6px; }
 .prBar {
     position: relative;
-    height: 45.6px;
+    height: 46px;
     cursor: pointer;
-    background: linear-gradient(90deg, #1f3f74 0%, #244681 4%, #2c58a5 22%, #2e7dd9 45%, #3178d6 57%, #2d5ead 72%, #234985 87%, #1f3f74 100%);
+    background: linear-gradient(90deg, #1f4782 0%, #2b59a5 22%, #3477d2 38%, #1f8fe3 50%, #3477d2 62%, #2b59a5 78%, #204685 100%);
     box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
     color: #ffffff;
 }
@@ -248,18 +274,18 @@
 .prIcon {
     position: absolute;
     left: 0;
-    top: 5.6px;
-    width: 38.4px;
-    height: 35.2px;
+    top: 5.5px;
+    width: 40px;
+    height: 35px;
     background: #fbc902;
-    border-radius: 0 4.8px 4.8px 0;
+    border-radius: 0 5px 5px 0;
     color: #000000;
     text-align: center;
-    line-height: 32px;
+    line-height: 34px;
     font-size: 14.7px;
 }
-.prBarText { position: absolute; left: 51.2px; top: 0; line-height: 45.6px; font-weight: bold; }
-.prChevron { position: absolute; right: 20px; top: 0; line-height: 45.6px; color: #6ab0ff; font-size: 14px; }
+.prBarText { position: absolute; left: 52px; top: 0; line-height: 46px; font-weight: normal; font-size: 14px; }
+.prChevron { position: absolute; right: 20px; top: 0; line-height: 46px; color: rgba(106, 176, 255, .38); font-size: 13px; }
 .prBar:focus { outline: none; }
 .prItem.open .prBar { box-shadow: 0 0 0 3px rgba(13, 110, 253, .25); }
 

@@ -214,15 +214,15 @@
       html: () => `
         <div class="prCard">
           <div class="prTop">
-            <div class="prPhoto"><img src="${esc(ST.photo)}" alt="" /></div>
-            <div class="prName">${esc(ST.name)}</div>
-            <div class="prInfo prCol2">
-              <div><span class="prLabel">REGISTER NUMBER:</span> ${esc(ST.regNo)}</div>
-              <div><span class="prLabel">PROGRAM &amp; BRANCH:</span> ${esc(ST.programBranch)}</div>
+            <div class="prCol1">
+              <div class="prPhoto"><img src="${esc(ST.photo)}" alt="" /></div>
+              <div class="prName">${esc(ST.name)}</div>
             </div>
-            <div class="prInfo prCol3">
-              <div><span class="prLabel">VIT EMAIL:</span> ${esc(ST.vitEmail)}</div>
-              <div><span class="prLabel">SCHOOL NAME:</span> <span class="prValue">${esc(ST.schoolName)}</span></div>
+            <div class="prInfoGrid">
+              <div class="prField prReg"><span class="prLabel">REGISTER NUMBER:</span> <span class="prValue">${esc(ST.regNo)}</span></div>
+              <div class="prField prEmail"><span class="prLabel">VIT EMAIL:</span> <span class="prValue">${esc(ST.vitEmail)}</span></div>
+              <div class="prField prProg"><span class="prLabel">PROGRAM &amp; BRANCH:</span> <span class="prValue">${esc(ST.programBranch)}</span></div>
+              <div class="prField prSchool"><span class="prLabel">SCHOOL NAME:</span> <span class="prValue">${esc(ST.schoolName)}</span></div>
             </div>
           </div>
           <div class="prBars">${S.profileSections.map(sec => `
@@ -230,7 +230,7 @@
               <div class="prBar" role="button" tabindex="0" aria-expanded="false">
                 <span class="prIcon"><i class="fa ${sec.icon}" aria-hidden="true"></i></span>
                 <span class="prBarText">${esc(sec.title)}</span>
-                <i class="bi bi-chevron-down prChevron" aria-hidden="true"></i>
+                <i class="bi bi-chevron-up prChevron" aria-hidden="true"></i>
               </div>
               <div class="prPanel" hidden>
                 <div class="prTableWrap">
@@ -258,8 +258,8 @@
             i.querySelector('.prPanel').hidden = !open;
             i.querySelector('.prBar').setAttribute('aria-expanded', open);
             const ch = i.querySelector('.prChevron');
-            ch.classList.toggle('bi-chevron-up', open);
-            ch.classList.toggle('bi-chevron-down', !open);
+            ch.classList.toggle('bi-chevron-down', open);
+            ch.classList.toggle('bi-chevron-up', !open);
           });
         };
         items.forEach(item => {
