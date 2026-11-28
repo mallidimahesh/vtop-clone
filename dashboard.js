@@ -10,18 +10,23 @@
   const $ = id => document.getElementById(id);
 
   // Push the content below the fixed header, like the real page does.
+  // (the mega panel overlays the content, so it is not counted)
   const placeContent = () => {
-    const h = $('vtopHeader').offsetHeight;
+    const h = document.querySelector('.dashNav').offsetHeight + document.querySelector('.dashMenu').offsetHeight;
     document.body.style.paddingTop = h + 'px';
     document.documentElement.style.setProperty('--hdr', h + 'px');
   };
   placeContent();
   window.addEventListener('resize', placeContent);
+  // the phone header grows while its toggler panel opens
+  if (window.ResizeObserver) new ResizeObserver(placeContent).observe(document.querySelector('.dashNav'));
 
   // ---- Header: student id + photo
   $('userPhoto').src = D.student.photo;
   $('userDropPhoto').src = D.student.photo;
   $('userLabel').textContent = `${D.student.regNo} (${D.student.role})`;
+  $('mobPhoto').src = D.student.photo;
+  $('mobLabel').textContent = `${D.student.regNo} (${D.student.role})`;
 
   // ---- Current semester courses
   $('semName').textContent = D.semester;

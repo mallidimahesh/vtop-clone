@@ -12,13 +12,22 @@
   <link rel="stylesheet" href="services.css" />
   <link rel="stylesheet" href="sapir.css" />
   <link rel="stylesheet" href="feedback.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="mobile.css" />
+  <script>
+    // Phones render VTOP in their own system font (Roboto on Android)
+    if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.maxTouchPoints > 1 && /Linux|Macintosh/.test(navigator.userAgent))) {
+      document.documentElement.classList.add('mobileOS');
+    }
+  </script>
 </head>
 <body>
 
   <!-- ================= FIXED HEADER (blue bar + menu bar) ================= -->
   <div class="fixed-top" id="vtopHeader">
 
-    <nav class="navbar headerBackgroundColor py-0 dashNav">
+    <nav class="navbar navbar-light headerBackgroundColor py-0 dashNav">
       <div class="container-fluid position-relative">
 
         <div class="d-flex align-items-center">
@@ -26,11 +35,11 @@
           <a class="navbar-brand VITLogoStyle text-light me-2" href="dashboard.html"><span class="h1 fw-bold">VIT</span></a>
           <span class="navbar-text text-light p-0">(Vellore Campus)</span>
 
-          <a class="navIcon home" href="dashboard.html" title="Home"><i class="bi bi-house-door"></i></a>
-          <a class="navIcon print" href="javascript:window.print();" title="Print"><i class="bi bi-printer"></i></a>
-          <a class="navIcon fav" href="javascript:void(0);" title="Favourites"><i class="bi bi-star-half"></i></a>
+          <a class="navIcon home deskOnly" href="dashboard.html" title="Home"><i class="bi bi-house-door"></i></a>
+          <a class="navIcon print deskOnly" href="javascript:window.print();" title="Print"><i class="bi bi-printer"></i></a>
+          <a class="navIcon fav deskOnly" href="javascript:void(0);" title="Favourites"><i class="bi bi-star-half"></i></a>
 
-          <div class="dropdown">
+          <div class="dropdown deskOnly">
             <button class="btn btn-sm quickLinksBtn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Quick Links</button>
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="javascript:void(0);">Time Table</a></li>
@@ -40,9 +49,9 @@
           </div>
         </div>
 
-        <button type="button" class="btn etiquetteBtn"><i class="bi bi-emoji-heart-eyes"></i> Campus Etiquette</button>
+        <button type="button" class="btn etiquetteBtn deskOnly"><i class="bi bi-emoji-heart-eyes"></i> Campus Etiquette</button>
 
-        <div class="dropdown">
+        <div class="dropdown deskOnly">
           <a class="userMenu dropdown-toggle text-decoration-none" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
             <img id="userPhoto" src="" alt="" class="userPhoto" />
             <span id="userLabel" class="userLabel"></span>
@@ -57,20 +66,45 @@
           </div>
         </div>
 
+        <!-- Phone: header collapses behind a toggler -->
+        <button class="navbar-toggler mobOnly mobToggler" type="button" data-bs-toggle="collapse" data-bs-target="#mobNav" aria-controls="mobNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      </div>
+
+      <div class="collapse mobOnly mobNav" id="mobNav">
+        <div class="mobRow">
+          <a class="navIcon" href="dashboard.html" title="Home"><i class="bi bi-house-door"></i></a>
+          <a class="navIcon" href="javascript:window.print();" title="Print"><i class="bi bi-printer"></i></a>
+          <a class="navIcon" href="javascript:void(0);" title="Favourites"><i class="bi bi-star-half"></i></a>
+          <div class="dropdown">
+            <button class="btn btn-sm quickLinksBtn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Quick Links</button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="javascript:void(0);">Time Table</a></li>
+              <li><a class="dropdown-item" href="javascript:void(0);">Attendance</a></li>
+              <li><a class="dropdown-item" href="javascript:void(0);">Marks</a></li>
+            </ul>
+          </div>
+          <button type="button" class="btn etiquetteBtn"><i class="bi bi-emoji-heart-eyes"></i> Campus Etiquette</button>
+        </div>
+        <div class="mobUser">
+          <img id="mobPhoto" src="" alt="" class="mobPhoto" />
+          <div id="mobLabel" class="mobLabel"></div>
+          <button type="button" class="btn btn-sm btn-info mobBtn">Login History</button>
+          <a href="index.html" class="btn btn-sm btn-success mobBtn mobSignout">Sign out</a>
+        </div>
       </div>
     </nav>
 
     <div class="dashMenu">
       <button class="btn menuToggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideMenu" aria-label="Menu"><i class="fa fa-bars"></i></button>
-      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="fa fa-graduation-cap"></i> Academics</a>
-      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-pencil-square"></i> Examinations</a>
-      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-ticket-detailed-fill"></i> Admissions</a>
-      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-cash-coin"></i> Finance</a>
-      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-shield-shaded"></i> Events</a>
-      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-airplane-fill"></i> SAP/IR</a>
-      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-wifi"></i> Services</a>
-      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-house-add-fill"></i> Hostels</a>
-      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i>Feedback</a>
+      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="fa fa-graduation-cap"></i><span class="menuText"> Academics</span></a>
+      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-pencil-square"></i><span class="menuText"> Examinations</span></a>
+      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-ticket-detailed-fill"></i><span class="menuText"> Admissions</span></a>
+      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-cash-coin"></i><span class="menuText"> Finance</span></a>
+      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-shield-shaded"></i><span class="menuText"> Events</span></a>
+      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-airplane-fill"></i><span class="menuText"> SAP/IR</span></a>
+      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-wifi"></i><span class="menuText"> Services</span></a>
+      <a class="menuItem" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><i class="bi bi-house-add-fill"></i><span class="menuText"> Hostels</span></a>
+      <a class="menuItem noIcon" href="javascript:void(0);"><i class="bi bi-chevron-right menuChevron"></i><span class="menuText">Feedback</span></a>
     </div>
 
     <!-- Mega-menu panel, filled by dashboard.js from dashboard-menus.js -->
@@ -110,7 +144,7 @@
 
     <!-- Action plan sits in its own row: the right column starts below it -->
     <div class="row g-dash">
-      <div class="col-8">
+      <div class="col-12 col-md-8">
         <div class="card dashCard cardOrange actionPlan">
           <div class="d-flex align-items-center">
             <h5 class="dashTitle mb-0">Action Plan - Academic Performance</h5>
@@ -123,12 +157,12 @@
     <div class="row g-dash">
 
       <!-- ===== LEFT (2/3) ===== -->
-      <div class="col-8">
+      <div class="col-12 col-md-8">
 
         <div class="card dashCard cardBlueLight courseCard">
           <div class="row g-0 align-items-center courseHead">
-            <div class="col-6"><span class="courseTitle">CURRENT SEMESTER COURSE REGISTRATION DETAILS</span></div>
-            <div class="col-6"><div class="semBox" id="semName"></div></div>
+            <div class="col-12 col-md-6 courseTitleCol"><span class="courseTitle">CURRENT SEMESTER COURSE REGISTRATION DETAILS</span></div>
+            <div class="col-6 semCol"><div class="semBox" id="semName"></div></div>
           </div>
           <div class="courseScroll">
             <table class="table table-sm table-borderless table-hover courseTable mb-0">
@@ -145,13 +179,13 @@
         </div>
 
         <div class="row g-dash">
-          <div class="col-6">
+          <div class="col-12 col-md-6">
             <div class="card dashCard cardOrange clubsCard">
               <h5 class="dashTitle">Clubs &amp; Chapters : Events Scheduled</h5>
               <div id="eventsPanel"></div>
             </div>
           </div>
-          <div class="col-6">
+          <div class="col-12 col-md-6">
             <div class="spotlightCol">
               <h5 class="dashTitle spotTitle">SPOT-LIGHT</h5>
               <div id="spotlightPanel"></div>
@@ -162,7 +196,7 @@
       </div>
 
       <!-- ===== RIGHT (1/3) ===== -->
-      <div class="col-4 rightCol">
+      <div class="col-12 col-md-4 rightCol">
 
         <div class="card rightCard">
           <div class="card-header"><span class="rightTitle">PROCTOR Message</span></div>

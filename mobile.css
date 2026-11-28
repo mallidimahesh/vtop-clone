@@ -1,0 +1,143 @@
+/* =================================================================
+   VTOP Clone - phone layout of the student dashboard
+   Measured from the real VTOP on an Android phone (384 CSS px wide).
+   Desktop (>= 992px) is untouched.
+   ================================================================= */
+
+/* Phones show VTOP in the system font (Roboto on Android) */
+html.mobileOS,
+html.mobileOS body {
+    font-family: Roboto, sans-serif;
+}
+
+.mobOnly { display: none !important; }
+
+@media (max-width: 991.98px) {
+
+    .deskOnly { display: none !important; }
+    .mobOnly  { display: block !important; }
+    .mobOnly.collapse:not(.show) { display: none !important; }
+
+    /* ---------------- Blue header ---------------- */
+    .dashNav { min-height: 0; }
+    .dashNav .container-fluid { height: 46.9px; padding-left: 10.7px; padding-right: 7px; }
+    .dashNav .VITEmblem { width: 30px; height: 30px; }
+
+    .mobToggler {
+        padding: 3.5px 10.5px;
+        font-size: 17.5px;
+        line-height: 1;
+        border-color: rgba(0, 0, 0, .1);
+    }
+
+    .mobNav { width: 100%; }
+
+    .mobRow {
+        display: flex;
+        align-items: center;
+        height: 36.8px;
+        margin-top: -3.2px;
+    }
+    .mobRow .navIcon { font-size: 20px; }
+    .mobRow .navIcon:nth-child(1) { margin-left: 13px; }
+    .mobRow .navIcon:nth-child(2) { margin-left: 17px; }
+    .mobRow .navIcon:nth-child(3) { margin-left: 24px; }
+    .mobRow .quickLinksBtn { margin-left: 10.3px; width: 90.1px; }
+    .mobRow .etiquetteBtn {
+        position: static;
+        transform: none;
+        margin-left: 4.3px;
+        padding: 7px 10.5px;
+        font-size: 14px;
+        line-height: 21px;
+        white-space: nowrap;
+    }
+    .mobRow .etiquetteBtn .bi { font-size: 17.5px; }
+
+    .mobUser { text-align: center; padding: 0 6.9px 10.4px; }
+    .mobPhoto {
+        display: block;
+        width: 100px;
+        height: 100px;
+        margin: 0 auto;
+        border-radius: 50%;
+        object-fit: fill;
+    }
+    .mobLabel {
+        margin-top: 6.4px;
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 12.25px;
+        line-height: 21px;
+    }
+    .mobBtn { display: block; width: 100%; font-size: 12.25px; padding-top: 3px; padding-bottom: 3px; }
+    .mobBtn.btn-info { margin-top: 1.2px; color: #000000; }
+    .mobSignout { margin-top: 7.5px; }
+
+    /* ---------------- Menu bar ---------------- */
+    .dashMenu { height: 49.1px; overflow: hidden; }
+    .dashMenu.menuOpen { overflow: visible; }
+
+    /* ---------------- Mega menu ---------------- */
+    .megaLabel { width: 160px; }
+    .megaCols { grid-template-columns: repeat(var(--cols), 1fr); padding-right: 14px; }
+    .megaPanel { max-height: calc(100vh - var(--hdr)); overflow-y: auto; }
+}
+
+/* ======================= Phones (< 768px) ======================= */
+@media (max-width: 767.98px) {
+
+    /* menu bar: icons only, centred */
+    .dashMenu { justify-content: center; padding-left: 4.8px; }
+    .menuToggle { margin: 0 3.7px 0 0; width: 25.6px; font-size: 16.8px; }
+    .menuText, .menuItem .menuChevron, .menuItem.noIcon { display: none; }
+    .menuItem {
+        justify-content: center;
+        width: 25.6px;
+        margin: 0;
+    }
+    .menuItem .bi, .menuItem .fa, .menuItem .fa-graduation-cap { margin: 0; font-size: 15px; }
+    .menuItem .fa-graduation-cap { font-size: 14px; }
+    .menuItem.active {
+        width: 36.3px;
+        height: 37.4px;
+        justify-content: flex-start;
+        padding: 0 0 0 5.2px;
+        margin: 0 -8px 0 1.7px;
+    }
+
+    /* mega menu: title on top, one column below */
+    .megaPanel { display: block; }
+    .megaLabel {
+        width: auto;
+        border-right: 0;
+        padding: 12px 0 23px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .08);
+    }
+    .megaCols {
+        display: block;
+        padding: 14.4px 13.6px 28px 13.3px;
+    }
+
+    /* content: cards stacked full width */
+    .homeView { padding: 12px 17.6px 28px; }
+    .strayMark { margin-left: -1.6px; margin-bottom: 6.2px; }
+
+    .actionPlan { margin-bottom: 16px; padding: 14.1px 14.4px 14.5px; }
+    .actionPlan > .d-flex { align-items: flex-start !important; }
+    .actionPlan .dashTitle { line-height: 21.3px; }
+    .viewBtn {
+        flex-shrink: 0;
+        width: 69.3px;
+        height: 48.5px;
+        margin: 0 6.4px 0 12.8px;
+    }
+
+    .cardBlueLight { border-top-color: #5cacda; }
+    .courseHead { padding: 6.1px 15px 7px; background: #f7f7f7; }
+    .courseTitle { white-space: nowrap; }
+    .semCol { margin-top: 1.8px; }
+
+    /* phone scrollbars float over the page instead of taking width */
+    .dashContent::-webkit-scrollbar { width: 0; }
+}
