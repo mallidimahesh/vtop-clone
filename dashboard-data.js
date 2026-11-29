@@ -92,8 +92,7 @@ const DASHBOARD_DATA = {
 const HOSTEL_DATA = {
   onlineBookingMessage: 'Course(s) not registered.',
   messBookingTitle: 'Mess Booking (2024 - 25)',
-  messChangeLinkText: 'Click here to proceed mess change',
-  messChangeUrl: 'https://vconnect.vit.ac.in/vtopconnect/login',
+  messChangeMessage: 'Mess Change Closed',
   summerRoomMessage: 'Bookings not found',
 
   vacatingNotes: [

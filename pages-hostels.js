@@ -58,7 +58,7 @@
     'hostels/mess-change': {
       frame: 'narrow',
       html: () => card(H.messBookingTitle, 'h4',
-        `<div class="linkTimes"><i class="bi bi-link" aria-hidden="true"></i> <a href="${esc(H.messChangeUrl)}">${esc(H.messChangeLinkText)}</a></div>`),
+        `<div class="msgTimes">${esc(H.messChangeMessage)}</div>`),
     },
 
     // Hostels > Summer Room-Details

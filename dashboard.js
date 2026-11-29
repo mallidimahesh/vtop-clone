@@ -12,7 +12,8 @@
   // Push the content below the fixed header, like the real page does.
   // (the mega panel overlays the content, so it is not counted)
   const placeContent = () => {
-    const h = document.querySelector('.dashNav').offsetHeight + document.querySelector('.dashMenu').offsetHeight;
+    const hOf = s => document.querySelector(s).getBoundingClientRect().height;
+    const h = Math.round(hOf('.dashNav') + hOf('.dashMenu'));
     document.body.style.paddingTop = h + 'px';
     document.documentElement.style.setProperty('--hdr', h + 'px');
   };

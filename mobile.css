@@ -144,13 +144,14 @@ html.mobileOS body {
     .megaLabel {
         width: auto;
         border-right: 0;
-        padding: 12px 0 23px;
+        padding: 8.6px 0 20.1px;
         box-shadow: 0 2px 4px rgba(0, 0, 0, .08);
     }
     .megaCols {
         display: block;
         padding: 14.4px 13.6px 28px 13.3px;
     }
+    .megaArrow { font-size: 14px; }
 
     /* content: cards stacked full width */
     .homeView { padding: 12px 17.6px 28px; }
